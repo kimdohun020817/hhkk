@@ -1,0 +1,263 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body-equiv{display:block;}
+  #hacked-root{
+    background:#000;
+    color:#0f0;
+    font-family:'Share Tech Mono',monospace;
+    min-height:600px;
+    padding:0;
+    position:relative;
+    overflow:hidden;
+  }
+  #scanline{
+    position:absolute;top:0;left:0;right:0;bottom:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,0.03) 2px,rgba(0,255,0,0.03) 4px);
+    pointer-events:none;z-index:10;
+  }
+  #crt{
+    position:absolute;top:0;left:0;right:0;bottom:0;
+    background:radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.8) 100%);
+    pointer-events:none;z-index:9;
+  }
+  #skull-area{
+    text-align:center;padding:30px 20px 10px;
+    font-family:'VT323',monospace;
+    color:#ff0000;
+    font-size:11px;
+    line-height:1.2;
+    text-shadow:0 0 8px #ff0000;
+  }
+  #skull-art{color:#ff0000;font-size:13px;letter-spacing:1px;}
+  #title-block{
+    text-align:center;
+    padding:10px 20px;
+  }
+  #main-title{
+    font-family:'VT323',monospace;
+    font-size:52px;
+    color:#ff0000;
+    text-shadow:2px 2px 0 #800000, 0 0 20px #ff0000, 0 0 40px #ff4444;
+    letter-spacing:4px;
+    animation:glitch 3s infinite;
+  }
+  #sub-title{
+    font-family:'Share Tech Mono',monospace;
+    font-size:14px;
+    color:#ff6600;
+    text-shadow:0 0 6px #ff6600;
+    margin-top:4px;
+    letter-spacing:3px;
+  }
+  @keyframes glitch{
+    0%,90%,100%{transform:translate(0);}
+    91%{transform:translate(-3px,1px);filter:hue-rotate(90deg);}
+    93%{transform:translate(3px,-1px);}
+    95%{transform:translate(-2px,2px);filter:hue-rotate(-90deg);}
+  }
+  #info-panels{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    padding:10px 20px;
+  }
+  .panel{
+    border:1px solid #0f0;
+    padding:10px;
+    background:rgba(0,255,0,0.04);
+    box-shadow:0 0 6px rgba(0,255,0,0.2);
+  }
+  .panel-title{
+    color:#0ff;font-size:11px;letter-spacing:2px;
+    border-bottom:1px solid #0f0;padding-bottom:4px;margin-bottom:8px;
+    text-shadow:0 0 4px #0ff;
+  }
+  .panel-row{
+    font-size:11px;color:#0f0;line-height:1.8;
+  }
+  .panel-row span{color:#fff;margin-left:4px;}
+  .blink{animation:blink 1s step-end infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  #terminal-area{
+    margin:10px 20px;
+    border:1px solid #0f0;
+    background:rgba(0,10,0,0.8);
+    padding:10px;
+    height:160px;
+    overflow:hidden;
+    box-shadow:0 0 8px rgba(0,255,0,0.3);
+  }
+  .t-line{font-size:11px;color:#0f0;line-height:1.7;}
+  .t-line.red{color:#ff4444;}
+  .t-line.yellow{color:#ffaa00;}
+  .t-line.cyan{color:#00ffff;}
+  .t-line.white{color:#ffffff;}
+  #progress-area{padding:6px 20px 8px;}
+  .prog-label{font-size:11px;color:#0f0;margin-bottom:3px;letter-spacing:1px;}
+  .prog-bar-bg{background:#001100;border:1px solid #0f0;height:14px;margin-bottom:8px;}
+  .prog-bar{height:12px;background:linear-gradient(90deg,#003300,#00ff00);
+    box-shadow:0 0 6px #0f0;transition:width 0.3s;}
+  #footer-msg{
+    text-align:center;padding:8px;
+    font-family:'VT323',monospace;font-size:22px;
+    color:#ff0000;text-shadow:0 0 10px #ff0000;
+    letter-spacing:3px;
+  }
+  #matrix-strip{
+    height:40px;overflow:hidden;
+    font-size:10px;line-height:1.2;color:rgba(0,255,0,0.4);
+    padding:2px 20px;
+    white-space:nowrap;
+    letter-spacing:1px;
+  }
+</style>
+
+<div id="hacked-root">
+  <div id="scanline"></div>
+  <div id="crt"></div>
+
+  <div id="skull-area">
+    <div id="skull-art">
+██╗  ██╗ █████╗  ██████╗██╗  ██╗███████╗██████╗ 
+██║  ██║██╔══██╗██╔════╝██║ ██╔╝██╔════╝██╔══██╗
+███████║███████║██║     █████╔╝ █████╗  ██║  ██║
+██╔══██║██╔══██║██║     ██╔═██╗ ██╔══╝  ██║  ██║
+██║  ██║██║  ██║╚██████╗██║  ██╗███████╗██████╔╝
+╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═════╝ 
+    </div>
+  </div>
+
+  <div id="title-block">
+    <div id="main-title">YOU HAVE BEEN PWNED</div>
+    <div id="sub-title">[ SYSTEM COMPROMISED — ALL DATA EXPOSED ]</div>
+  </div>
+
+  <div id="info-panels">
+    <div class="panel">
+      <div class="panel-title">▶ VICTIM SYSTEM INFO</div>
+      <div class="panel-row">HOSTNAME:<span id="hostname">DESKTOP-??</span></div>
+      <div class="panel-row">OS:<span id="osinfo">Detecting...</span></div>
+      <div class="panel-row">BROWSER:<span id="brow">...</span></div>
+      <div class="panel-row">SCREEN:<span id="scr">...</span></div>
+      <div class="panel-row">LANGUAGE:<span id="lang">...</span></div>
+      <div class="panel-row">STATUS:<span style="color:#ff0000;"> ■ COMPROMISED <span class="blink">●</span></span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">▶ ATTACKER INFO</div>
+      <div class="panel-row">HANDLE:<span style="color:#ff4444;">d4rk_ph4nt0m</span></div>
+      <div class="panel-row">ORIGIN:<span>UNKNOWN / VPN</span></div>
+      <div class="panel-row">METHOD:<span>SQL INJECTION + RCE</span></div>
+      <div class="panel-row">FILES READ:<span style="color:#ffaa00;" id="filecount">0</span></div>
+      <div class="panel-row">BREACH TIME:<span id="breachtime">00:00:00</span></div>
+      <div class="panel-row">THREAT LVL:<span style="color:#ff0000;">██████ CRITICAL</span></div>
+    </div>
+  </div>
+
+  <div id="terminal-area" id="term"></div>
+
+  <div id="progress-area">
+    <div class="prog-label">[ EXFILTRATING /etc/passwd ........................ ]</div>
+    <div class="prog-bar-bg"><div class="prog-bar" id="p1" style="width:0%"></div></div>
+    <div class="prog-label">[ UPLOADING ROOTKIT .............................. ]</div>
+    <div class="prog-bar-bg"><div class="prog-bar" id="p2" style="width:0%"></div></div>
+    <div class="prog-label">[ ENCRYPTING USER FILES .......................... ]</div>
+    <div class="prog-bar-bg"><div class="prog-bar" id="p3" style="width:0%"></div></div>
+  </div>
+
+  <div id="matrix-strip" id="mstrip">
+    01101000 01100001 01100011 01101011 01100101 01100100 00100000 11001001 10110101 00110110 10011010 11010011 01001101 11100110 00101101 10110011 01011001 10100101 11010010 00101001 11001011 10100110 01010011 11010110
+  </div>
+
+  <div id="footer-msg">[ DO NOT TURN OFF YOUR COMPUTER <span class="blink">▌</span> ]</div>
+</div>
+
+<script>
+const root = document.getElementById('hacked-root');
+const termEl = document.getElementById('terminal-area');
+
+const ua = navigator.userAgent;
+let os = 'UNKNOWN';
+if(ua.includes('Win'))os='Windows NT';
+else if(ua.includes('Mac'))os='macOS';
+else if(ua.includes('Linux'))os='Linux';
+else if(ua.includes('Android'))os='Android';
+
+let brow = 'UNKNOWN';
+if(ua.includes('Chrome')&&!ua.includes('Edg'))brow='Google Chrome';
+else if(ua.includes('Firefox'))brow='Mozilla Firefox';
+else if(ua.includes('Safari'))brow='Safari';
+else if(ua.includes('Edg'))brow='Microsoft Edge';
+
+document.getElementById('osinfo').textContent = os;
+document.getElementById('brow').textContent = brow;
+document.getElementById('scr').textContent = screen.width+'x'+screen.height;
+document.getElementById('lang').textContent = navigator.language||'ko-KR';
+document.getElementById('hostname').textContent = 'DESKTOP-'+Math.random().toString(36).substring(2,7).toUpperCase();
+
+const lines = [
+  {t:'cyan',text:'root@phantom:~# ssh -i phantom.key victim@192.168.'+Math.floor(Math.random()*255)+'.1'},
+  {t:'white',text:'Warning: Permanently added host to known hosts.'},
+  {t:'',text:'Last login: '+new Date().toUTCString()},
+  {t:'red',text:'[!] Vulnerability CVE-2024-1337 detected. Exploiting...'},
+  {t:'yellow',text:'[>] Injecting shellcode into process 4829 (nginx)...'},
+  {t:'',text:'[>] Spawning reverse shell on port 4444...'},
+  {t:'',text:'[>] Bypassing SELinux policy...'},
+  {t:'red',text:'[✓] ROOT ACCESS GRANTED'},
+  {t:'yellow',text:'[>] Enumerating /etc/shadow... 847 hashes extracted'},
+  {t:'',text:'[>] Dumping MySQL databases... db_users, db_payment, db_secrets'},
+  {t:'red',text:'[✓] 2.3 GB sensitive data staged for exfiltration'},
+  {t:'yellow',text:'[>] Installing persistent backdoor at /lib/.phantom...'},
+  {t:'cyan',text:'[>] Clearing logs: /var/log/auth.log /var/log/syslog ...'},
+  {t:'red',text:'[✓] MISSION COMPLETE. Ghost protocol activated.'},
+  {t:'',text:'root@phantom:~# exit'},
+];
+
+let li = 0;
+function addLine(){
+  if(li>=lines.length)return;
+  const d=document.createElement('div');
+  d.className='t-line '+(lines[li].t||'');
+  d.textContent=lines[li].text;
+  termEl.appendChild(d);
+  termEl.scrollTop=termEl.scrollHeight;
+  li++;
+  setTimeout(addLine, 300+Math.random()*400);
+}
+setTimeout(addLine,600);
+
+let p1=0,p2=0,p3=0,files=0;
+let startTime=Date.now();
+function animBars(){
+  if(p1<100)p1+=Math.random()*2.5;
+  if(p1>20&&p2<100)p2+=Math.random()*1.8;
+  if(p2>30&&p3<100)p3+=Math.random()*1.5;
+  document.getElementById('p1').style.width=Math.min(p1,100)+'%';
+  document.getElementById('p2').style.width=Math.min(p2,100)+'%';
+  document.getElementById('p3').style.width=Math.min(p3,100)+'%';
+  files=Math.floor(p1*4.3+p2*2.1);
+  document.getElementById('filecount').textContent=files;
+  const el=Math.floor((Date.now()-startTime)/1000);
+  const h=String(Math.floor(el/3600)).padStart(2,'0');
+  const m=String(Math.floor((el%3600)/60)).padStart(2,'0');
+  const s=String(el%60).padStart(2,'0');
+  document.getElementById('breachtime').textContent=h+':'+m+':'+s;
+  requestAnimationFrame(animBars);
+}
+animBars();
+
+let mChars='01アイウエオカキクケコサシスセソタチツテトナニヌネノ'.split('');
+setInterval(()=>{
+  const el=document.getElementById('matrix-strip');
+  if(el)el.textContent=Array.from({length:120},()=>mChars[Math.floor(Math.random()*mChars.length)]).join(' ');
+},120);
+
+let hueShift=0;
+setInterval(()=>{
+  hueShift=(hueShift+1)%360;
+  const r=document.getElementById('hacked-root');
+  if(Math.random()<0.02){
+    r.style.transform='translate('+(Math.random()*4-2)+'px,'+(Math.random()*2-1)+'px)';
+    setTimeout(()=>r.style.transform='',80);
+  }
+},50);
+</script>
